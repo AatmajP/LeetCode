@@ -1,43 +1,31 @@
-class MinStack { 
-    Stack<Integer> stack; 
-    Stack<Integer> minStack; 
- 
-    public MinStack() { 
-        stack = new Stack<>(); 
- 
-         minStack = new Stack<>(); 
-    } 
-     
-    public void push(int val) { 
-        stack.push(val); 
-        if(minStack.isEmpty() || val<=minStack.peek()){ 
-            minStack.push(val); 
-        } 
-    } 
-     
-    public void pop() { 
-        int t=stack.pop(); 
-        if(t==minStack.peek()){ 
-            minStack.pop(); 
-        } 
-    } 
-     
-    public int top() { 
-        return stack.peek(); 
-         
-    } 
-     
-    public int getMin() { 
-        return minStack.peek(); 
-         
-    } 
-} 
- 
-/** 
- * Your MinStack object will be instantiated and called as such: 
- * MinStack obj = new MinStack(); 
- * obj.push(val); 
- * obj.pop(); 
- * int param_3 = obj.top(); 
- * int param_4 = obj.getMin(); 
- */ 
+class MinStack {
+    private Deque<Integer> de;
+    private Deque<Integer> min;
+
+    public MinStack() {
+        de = new ArrayDeque<>();
+        min = new ArrayDeque<>();
+    }
+
+    public void push(int value) {
+        de.push(value);
+        if (min.isEmpty() || value <= min.peek()) {
+            min.push(value);
+        }
+    }
+
+    public void pop() {
+        int t = de.pop();
+        if (!min.isEmpty() && t == min.peek()) {
+            min.pop();
+        }
+    }
+
+    public int top() {
+        return de.peek();
+    }
+
+    public int getMin() {
+        return min.peek();
+    }
+}
